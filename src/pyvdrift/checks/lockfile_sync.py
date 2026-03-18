@@ -94,9 +94,9 @@ def _check_pip_pinning(project: Project) -> CheckResult:
 
     content = req.read_text()
     lines = [
-        l.strip()
-        for l in content.splitlines()
-        if l.strip() and not l.strip().startswith("#") and not l.strip().startswith("-")
+        line.strip()
+        for line in content.splitlines()
+        if line.strip() and not line.strip().startswith("#") and not line.strip().startswith("-")
     ]
 
     if not lines:
@@ -106,7 +106,7 @@ def _check_pip_pinning(project: Project) -> CheckResult:
             message="requirements.txt is empty",
         )
 
-    pinned = sum("==" in l for l in lines)
+    pinned = sum("==" in line for line in lines)
     if pinned == 0:
         return CheckResult(
             name="lockfile_sync",

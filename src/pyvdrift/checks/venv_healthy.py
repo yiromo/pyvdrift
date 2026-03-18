@@ -5,7 +5,7 @@ from __future__ import annotations
 import subprocess
 
 from pyvdrift.checks.base import Check
-from pyvdrift.core.interpreter import resolve_interpreter, read_venv_python_version
+from pyvdrift.core.interpreter import resolve_interpreter
 from pyvdrift.core.project import CheckResult, Project
 
 
